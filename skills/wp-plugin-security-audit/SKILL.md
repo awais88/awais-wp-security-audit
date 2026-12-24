@@ -69,6 +69,7 @@ Follow input from source to sink, through helper functions. Stored data counts a
 - REST cookie authentication checks the nonce in core, so do not report a missing manual nonce on a route with a proper `permission_callback`.
 - User-controlled option names, meta keys, roles or user IDs can lead to site takeover, for example by changing `default_role` or `users_can_register`.
 - Review custom login, password reset, magic link and social login flows closely.
+- Low-level functions such as `wp_insert_user()`, `wp_delete_user()`, `wp_update_user()` and `WP_Application_Passwords::create_new_application_password()` check no permissions. The caller must check the matching capability (`create_users`, `delete_user`, `edit_user`, `create_app_password`) for the target user, not only `manage_options`.
 
 ### CSRF
 - Check that the nonce result is enforced. `wp_verify_nonce()` returns a value and does not stop execution; `check_ajax_referer( ..., false )` also continues.
@@ -106,10 +107,22 @@ Follow input from source to sink, through helper functions. Stored data counts a
 - Security tokens need `wp_generate_password()`, `random_bytes()` or similar, not `rand`, `uniqid` or `md5( time() )`. Compare with `hash_equals()`.
 - Webhooks must verify signatures. Prices and payment status must be decided on the server.
 
-### Dependencies, lifecycle and multisite
+### Multisite
+- Users and user meta are shared by the whole network, so `get_userdata( $id )` also returns people from other sites. A flag in user meta does not show that a user belongs to this site.
+- A site administrator has `manage_options` but is not a network administrator. For every action on a user ID, ask whether an admin of site B could reach a user of site A.
+- Compare with core: `edit_user` on another user needs network rights on multisite, and `create_users` depends on a network setting.
+- Network-wide settings need network capabilities such as `manage_network_options`.
+- If the plugin does not support multisite, say so and mark these findings as multisite only.
+
+### Security promises
+- List each security promise in the readme, FAQ and admin screens, such as "AI can't change its own rules" or "only admins can see this".
+- For each one, look for a way round it outside the plugin's own code: core REST routes (`/wp/v2/users`, `/wp/v2/plugins`, `/wp/v2/settings`), XML-RPC, Application Passwords, WP-CLI and other plugins.
+- A promise that can be bypassed is a finding even when the plugin's own code is correct. Check whether the readme already discloses the limit, and suggest a fix, clearer wording, or both.
+
+### Dependencies and lifecycle
 - List bundled PHP and JavaScript libraries with versions. Look up known vulnerabilities when web access exists; otherwise mark them "not checked". Never claim a CVE from memory.
 - Check updates from custom servers for HTTPS and integrity checks, and check for remotely loaded code.
-- Check that uninstall removes sensitive data and that multisite network settings use network capabilities.
+- Check that uninstall removes sensitive data.
 - Flag obfuscated code, hidden admin creation or unexplained outbound requests as a possible backdoor and put them at the top of the report.
 
 ## Step 4: Try to disprove every finding

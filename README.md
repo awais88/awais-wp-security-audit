@@ -8,6 +8,8 @@ Reviews the source code of a WordPress plugin for security flaws and writes a re
 - Nonces and CSRF, SQL injection, XSS
 - File uploads, file access, code execution and object injection
 - Server-side requests, redirects, exposed secrets and weak tokens
+- Multisite: whether one site's admin can affect users on other sites
+- Security promises in the readme that can be bypassed
 - Bundled libraries and signs of a possible backdoor
 
 Each finding gets a severity, the file and line, who could exploit it, and a suggested fix. Findings are labelled Confirmed, Likely or Hardening.
