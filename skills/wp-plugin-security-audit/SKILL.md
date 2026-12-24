@@ -38,7 +38,7 @@ g "SQL" "\\\$wpdb->(query|get_results|get_row|get_var|get_col|prepare)|esc_sql|e
 g "OUTPUT" "(echo|print|printf|<\?=)[^;]*\\\$|wp_add_inline_script|wp_localize_script"
 g "EXEC/OBJECT" "\b(eval|assert|create_function|exec|shell_exec|system|passthru|popen|proc_open|call_user_func(_array)?|unserialize|maybe_unserialize|extract)[[:space:]]*\("
 g "FILES" "\b(include|require)(_once)?\b[^;]*\\\$|move_uploaded_file|wp_handle_upload|wp_handle_sideload|upload_mimes|unzip_file|ZipArchive|file_get_contents|file_put_contents|fopen|readfile|unlink|wp_delete_file|rename\("
-g "SSRF/REDIRECT" "wp_remote_(get|post|request|head)|download_url|wp_redirect|header[[:space:]]*\(|curl_[a-z_]+"
+g "SSRF/REDIRECT" "wp_remote_(get|post|request|head)|download_url|wp_redirect|header[[:space:]]*\("
 g "PRIVILEGE/STATE" "(update|add|delete)_(site_)?option|update_(user|post)_meta|wp_(insert|update|delete)_(user|post)|set_role|add_cap|add_role|wp_set_auth_cookie|wp_set_current_user|wp_set_password"
 g "CRYPTO/SECRETS" "\b(md5|sha1|rand|mt_rand|uniqid)[[:space:]]*\(|(api_?key|secret|password|token)['\"]?[[:space:]]*(=|=>)[[:space:]]*['\"][^'\"]{8,}|sslverify|BEGIN [A-Z ]*PRIVATE KEY"
 echo "== JS SINKS"; grep -rnE --include='*.js' --include='*.jsx' --include='*.ts' --include='*.tsx' --exclude='*.min.js' --exclude-dir={vendor,node_modules,.git,build,dist} -e "innerHTML|outerHTML|insertAdjacentHTML|document\.write|\.html\(|dangerouslySetInnerHTML|eval\(|postMessage|addEventListener\(['\"]message" "$P" | cut -c1-240 | head -n 150
@@ -98,6 +98,7 @@ Follow input from source to sink, through helper functions. Stored data counts a
 - `unserialize()` or `maybe_unserialize()` on untrusted data is object injection. Prefer JSON.
 
 ### SSRF and redirects
+- The scan script does not cover PHP's cURL extension. Search the PHP files for its functions separately: direct calls skip WordPress's own URL checks.
 - User-supplied URLs need `wp_safe_remote_get()` and, where possible, a host allowlist.
 - Use `wp_safe_redirect()` followed by `exit`. Flag `sslverify => false`.
 
