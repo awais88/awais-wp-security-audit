@@ -1,0 +1,9 @@
+{
+  "name": "awais-wp-security-audit",
+  "displayName": "Awais WP Security Audit",
+  "version": "1.0.0",
+  "description": "Audits a WordPress plugin's source code for security flaws and writes a report with severity, file and line, and suggested fixes.",
+  "author": { "name": "Awais" },
+  "license": "MIT",
+  "keywords": ["wordpress", "security", "code-review", "php", "audit"]
+}
