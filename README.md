@@ -32,6 +32,10 @@ Give Claude the plugin as a zip or folder, then try:
 
 This is a source-code review, not a guarantee of security or a replacement for a professional penetration test. Audit only code you own or are authorised to review.
 
+## Privacy
+
+See [PRIVACY.md](PRIVACY.md).
+
 ## Support
 
 Open an issue in this GitHub repository.
