@@ -1,6 +1,6 @@
 {
-  "name": "awais-wp-security-audit",
-  "displayName": "Awais WP Security Audit",
+  "name": "plugproof-wp-security-audit",
+  "displayName": "PlugProof WP Security Audit",
   "version": "1.0.0",
   "description": "Audits a WordPress plugin's source code for security flaws and writes a report with severity, file and line, and suggested fixes.",
   "author": {
@@ -14,9 +14,9 @@
     "php",
     "audit"
   ],
-  "homepage": "https://github.com/awais88/awais-wp-security-audit",
-  "repository": "https://github.com/awais88/awais-wp-security-audit",
-  "documentationUrl": "https://github.com/awais88/awais-wp-security-audit#readme",
-  "supportUrl": "https://github.com/awais88/awais-wp-security-audit/issues",
-  "privacyPolicyUrl": "https://github.com/awais88/awais-wp-security-audit/blob/main/PRIVACY.md"
+  "homepage": "https://github.com/awais88/plugproof-wp-security-audit",
+  "repository": "https://github.com/awais88/plugproof-wp-security-audit",
+  "documentationUrl": "https://github.com/awais88/plugproof-wp-security-audit#readme",
+  "supportUrl": "https://github.com/awais88/plugproof-wp-security-audit/issues",
+  "privacyPolicyUrl": "https://github.com/awais88/plugproof-wp-security-audit/blob/main/PRIVACY.md"
 }

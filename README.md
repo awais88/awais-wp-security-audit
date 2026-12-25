@@ -1,4 +1,4 @@
-# Awais WP Security Audit
+# PlugProof WP Security Audit
 
 Reviews the source code of a WordPress plugin for security flaws and writes a report developers can fix from. For plugin developers, agencies and site owners.
 
