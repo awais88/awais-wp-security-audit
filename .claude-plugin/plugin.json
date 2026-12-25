@@ -1,7 +1,7 @@
 {
   "name": "plugproof-wp-security-audit",
   "displayName": "PlugProof WP Security Audit",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Audits a WordPress plugin's source code for security flaws and writes a report with severity, file and line, and suggested fixes.",
   "author": {
     "name": "Awais"

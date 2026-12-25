@@ -19,14 +19,14 @@ Each finding gets a severity, the file and line, who could exploit it, and a sug
 Give Claude the plugin as a zip or folder, then try:
 
 1. "Audit this WordPress plugin for security problems."
-2. "Is this plugin safe to release on WordPress.org? Give me a verdict."
+2. "Is this plugin safe to release publicly? Give me a verdict."
 3. "Check only the AJAX and REST endpoints in this plugin for missing permission checks."
 
 ## What it runs, sends and fetches
 
 - The plugin contains instructions only. It has no server, hooks or bundled programs, and its author collects no data.
-- The instructions ask Claude to save and run a short, read-only shell script of `grep` and `find` commands on the plugin being audited.
-- They tell Claude not to run the audited plugin's code or install its dependencies.
+- The instructions ask Claude to search and read the files of the plugin being audited, using Claude's own file tools.
+- They contain no scripts, and they tell Claude not to run the audited plugin's code.
 - If web access is available, Claude may look up known vulnerabilities in bundled libraries by name and version.
 - Code is changed only when you ask for fixes.
 
